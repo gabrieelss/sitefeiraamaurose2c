@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Óptica na Escola - A Ciência da Luz</title>
+  <title>Óptica na Escola - Feira de Ciências</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- BARRA DE ACESSIBILIDADE -->
-  <header class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
-    <div class="container accessibility-buttons">
-      <button id="btn-increase-font" title="Aumentar fonte" aria-label="Aumentar o tamanho do texto">A+</button>
-      <button id="btn-decrease-font" title="Diminuir fonte" aria-label="Diminuir o tamanho do texto">A-</button>
-      <button id="btn-contrast" title="Alternar Alto Contraste" aria-label="Ativar ou desativar alto contraste">🌓 Contraste</button>
-      <button id="btn-read-aloud" title="Ouvir conteúdo do site" aria-label="Ler o conteúdo da página em voz alta">🔊 Leitura em Voz Alta</button>
+  <header class="accessibility-bar" aria-label="Acessibilidade">
+    <div class="container accessibility-controls">
+      <button id="btn-increase-font" title="Aumentar fonte" aria-label="Aumentar texto">A+</button>
+      <button id="btn-decrease-font" title="Diminuir fonte" aria-label="Diminuir texto">A-</button>
+      <button id="btn-contrast" title="Alternar alto contraste" aria-label="Alternar contraste">🌓 Contraste</button>
+      <button id="btn-speech" title="Ouvir o conteúdo" aria-label="Ouvir página">🔊 Leitura em Voz Alta</button>
     </div>
   </header>
 
-  <!-- CABEÇALHO PRINCIPAL -->
-  <header class="main-header">
+  <!-- CABEÇALHO DO SITE -->
+  <header class="hero-header">
     <div class="container">
       <h1>Óptica na Escola</h1>
-      <p>Desvendando os mistérios da luz, das lentes e da visão</p>
+      <p>Explorando a luz, as lentes e os fenômenos visuais</p>
     </div>
   </header>
 
@@ -31,65 +31,67 @@
     <div class="container">
       <ul>
         <li><a href="#introducao">Introdução</a></li>
-        <li><a href="#experimentos">Experimentos & Imagens</a></li>
-        <li><a href="#video">Vídeo Explicativo</a></li>
-        <li><a href="#links-externos">Materiais de Apoio</a></li>
+        <li><a href="#galeria">Galeria de Imagens</a></li>
+        <li><a href="#video">Vídeo</a></li>
+        <li><a href="#links">Links Externos</a></li>
       </ul>
     </div>
   </nav>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main class="container readable-content">
+  <main class="container main-content">
 
     <!-- SEÇÃO INTRODUÇÃO -->
-    <section id="introducao" class="content-section">
-      <h2>O que é a Óptica?</h2>
-      <p>A Óptica é o ramo da Física que estuda os fenômenos relacionados à luz. Na escola, compreendê-la nos ajuda a entender desde o funcionamento dos nossos olhos até a tecnologia por trás das câmeras, telescópios e fibras ópticas.</p>
+    <section id="introducao" class="card">
+      <h2>O que é Óptica?</h2>
+      <p>A Óptica é a área da Física responsável por estudar a luz e seus fenômenos, como a reflexão, a refração, a difração e a formação de imagens em lentes e espelhos.</p>
     </section>
 
     <!-- SEÇÃO DE IMAGENS -->
-    <section id="experimentos" class="content-section">
-      <h2>Conceitos em Imagens</h2>
-      <p>Confira abaixo representações visuais dos principais fenômenos ópticos:</p>
+    <section id="galeria" class="card">
+      <h2>Galeria de Imagens</h2>
+      <p>Espaço reservado para demonstrar os experimentos visuais:</p>
       
       <div class="image-grid">
-        <figure class="image-card">
-          <img src="https://via.placeholder.com/400x250?text=Refracao+da+Luz" alt="Ilustração da refração da luz ao passar pelo ar para a água">
-          <figcaption><strong>Refração da Luz:</strong> A mudança de velocidade da luz ao mudar de meio.</figcaption>
+        <figure class="image-box">
+          <!-- Substitua o atributo src pelo caminho da sua imagem -->
+          <img src="https://via.placeholder.com/400x250?text=Experimento+1+-+Refracao" alt="Ilustração do experimento de refração da luz">
+          <figcaption><strong>Experimento 1:</strong> Refração da luz ao atravessar meios diferentes.</figcaption>
         </figure>
 
-        <figure class="image-card">
-          <img src="https://via.placeholder.com/400x250?text=Lentes+Convexas+e+Concavas" alt="Diagrama mostrando a convergência e divergência dos raios de luz nas lentes">
-          <figcaption><strong>Lentes Ópticas:</strong> Como lentes convergentes e divergentes desviam a luz.</figcaption>
+        <figure class="image-box">
+          <!-- Substitua o atributo src pelo caminho da sua imagem -->
+          <img src="https://via.placeholder.com/400x250?text=Experimento+2+-+Lentes" alt="Ilustração mostrando feixes de luz passando por uma lente">
+          <figcaption><strong>Experimento 2:</strong> Comportamento da luz em lentes convergentes.</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- SEÇÃO DE VÍDEO -->
-    <section id="video" class="content-section">
-      <h2>Vídeo Explicativo</h2>
-      <p>Assista ao experimento prático sobre reflexão e refratação:</p>
-      <div class="video-container">
-        <!-- Substitua o atributo src abaixo pelo link do seu vídeo do YouTube -->
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo sobre Óptica" frameborder="0" allowfullscreen></iframe>
+    <section id="video" class="card">
+      <h2>Demonstração em Vídeo</h2>
+      <p>Assista abaixo à explicação prática sobre os conceitos de óptica:</p>
+      <div class="video-responsive">
+        <!-- Substitua o atributo src pelo link de incorporação (embed) do seu vídeo -->
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo de Óptica na Escola" frameborder="0" allowfullscreen></iframe>
       </div>
     </section>
 
     <!-- SEÇÃO DE LINKS EXTERNOS -->
-    <section id="links-externos" class="content-section highlight-box">
-      <h2> Saiba Mais e Aprofunde seus Estudos</h2>
-      <p>Acesse simuladores interativos e materiais complementares no site do PHET Interactive Simulations:</p>
-      <a href="https://phet.colorado.edu/pt_BR/simulations/filter?subjects=optics" target="_blank" rel="noopener noreferrer" class="external-link-btn">
-        Acessar Simulador de Óptica (Link Externo) ↗
+    <section id="links" class="card external-card">
+      <h2> Saiba Mais (Links Externos)</h2>
+      <p>Acesse materiais complementares e simuladores interativos de física:</p>
+      <a href="https://phet.colorado.edu/pt_BR/simulations/filter?subjects=optics" target="_blank" rel="noopener noreferrer" class="external-btn">
+        Simulador Interativo de Óptica (PhET) ↗
       </a>
     </section>
 
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="main-footer">
+  <footer class="footer">
     <div class="container">
-      <p>&copy; Projeto Escolar de Óptica. Desenvolvido para fins educacionais.</p>
+      <p>&copy; Projeto Óptica na Escola - Feira de Ciências.</p>
     </div>
   </footer>
 

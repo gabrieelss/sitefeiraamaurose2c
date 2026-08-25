@@ -1,61 +1,57 @@
 document.addEventListener("DOMContentLoaded", () => {
-  let currentFontSize = 100; // Tamanho em porcentagem (%)
+  let fontPercent = 100;
 
-  // Elementos
-  const btnIncreaseFont = document.getElementById("btn-increase-font");
-  const btnDecreaseFont = document.getElementById("btn-decrease-font");
+  const btnIncrease = document.getElementById("btn-increase-font");
+  const btnDecrease = document.getElementById("btn-decrease-font");
   const btnContrast = document.getElementById("btn-contrast");
-  const btnReadAloud = document.getElementById("btn-read-aloud");
+  const btnSpeech = document.getElementById("btn-speech");
 
-  // 1. AUMENTAR E DIMINUIR FONTE
-  btnIncreaseFont.addEventListener("click", () => {
-    if (currentFontSize < 150) {
-      currentFontSize += 10;
-      document.body.style.fontSize = `${currentFontSize}%`;
+  // 1. Controle de tamanho de fonte
+  btnIncrease.addEventListener("click", () => {
+    if (fontPercent < 140) {
+      fontPercent += 10;
+      document.documentElement.style.setProperty("--font-size", `${fontPercent}%`);
     }
   });
 
-  btnDecreaseFont.addEventListener("click", () => {
-    if (currentFontSize > 80) {
-      currentFontSize -= 10;
-      document.body.style.fontSize = `${currentFontSize}%`;
+  btnDecrease.addEventListener("click", () => {
+    if (fontPercent > 80) {
+      fontPercent -= 10;
+      document.documentElement.style.setProperty("--font-size", `${fontPercent}%`);
     }
   });
 
-  // 2. ALTERNAR ALTO CONTRASTE
+  // 2. Modo Alto Contraste
   btnContrast.addEventListener("click", () => {
     document.body.classList.toggle("high-contrast");
   });
 
-  // 3. LEITURA EM VOZ ALTA (Web Speech API)
-  let isReading = false;
-  const synth = window.speechSynthesis;
+  // 3. Leitura em Voz Alta (Web Speech API)
+  let speaking = false;
 
-  btnReadAloud.addEventListener("click", () => {
+  btnSpeech.addEventListener("click", () => {
     if (!('speechSynthesis' in window)) {
-      alert("Desculpe, seu navegador não suporta leitura em voz alta.");
+      alert("Seu navegador não oferece suporte à síntese de voz.");
       return;
     }
 
-    if (synth.speaking || isReading) {
-      synth.cancel(); // Para a leitura se já estiver lendo
-      isReading = false;
-      btnReadAloud.innerText = "🔊 Leitura em Voz Alta";
-      return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      btnSpeech.innerText = "🔊 Leitura em Voz Alta";
+    } else {
+      const text = document.querySelector(".main-content").innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "pt-BR";
+
+      utterance.onend = () => {
+        speaking = false;
+        btnSpeech.innerText = "🔊 Leitura em Voz Alta";
+      };
+
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      btnSpeech.innerText = "⏹️ Parar Leitura";
     }
-
-    // Pega o conteúdo da tag <main>
-    const readableText = document.querySelector(".readable-content").innerText;
-    const utterance = new SpeechSynthesisUtterance(readableText);
-    utterance.lang = "pt-BR";
-
-    utterance.onend = () => {
-      isReading = false;
-      btnReadAloud.innerText = "🔊 Leitura em Voz Alta";
-    };
-
-    synth.speak(utterance);
-    isReading = true;
-    btnReadAloud.innerText = "⏹️ Parar Leitura";
   });
 });
