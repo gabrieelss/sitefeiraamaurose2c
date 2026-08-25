@@ -1,77 +1,61 @@
-// CÓDIGO DO MODAL 
-const btnAjuda = document.querySelector(".botao-ajuda");
-const btnFechar = document.querySelector(".botao-fechar");
-const modal = document.querySelector(".modal-fundo");
+document.addEventListener("DOMContentLoaded", () => {
+  let currentFontSize = 100; // Tamanho em porcentagem (%)
 
-if (btnAjuda && modal) {
-    btnAjuda.addEventListener("click", () => modal.style.display = "block");
-}
-if (btnFechar && modal) {
-    btnFechar.addEventListener("click", () => modal.style.display = "none");
-}
+  // Elementos
+  const btnIncreaseFont = document.getElementById("btn-increase-font");
+  const btnDecreaseFont = document.getElementById("btn-decrease-font");
+  const btnContrast = document.getElementById("btn-contrast");
+  const btnReadAloud = document.getElementById("btn-read-aloud");
 
-// TAMANHO DE FONTES
-let tamanhoFonteAtual = 16;
-const passo = 2;
-const FONTE_MINIMA = 12;
-const FONTE_MAXIMA = 24;
+  // 1. AUMENTAR E DIMINUIR FONTE
+  btnIncreaseFont.addEventListener("click", () => {
+    if (currentFontSize < 150) {
+      currentFontSize += 10;
+      document.body.style.fontSize = `${currentFontSize}%`;
+    }
+  });
 
-const btnAumentaFonte = document.getElementById("btnAumentaTexto");
-const btnDiminuiFonte = document.getElementById("btnDiminuiTexto");
+  btnDecreaseFont.addEventListener("click", () => {
+    if (currentFontSize > 80) {
+      currentFontSize -= 10;
+      document.body.style.fontSize = `${currentFontSize}%`;
+    }
+  });
 
-if (btnAumentaFonte) {
-    btnAumentaFonte.addEventListener("click", () => {
-        if (tamanhoFonteAtual < FONTE_MAXIMA) {
-            tamanhoFonteAtual += passo;
-            document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
-        }
-    });
-}
+  // 2. ALTERNAR ALTO CONTRASTE
+  btnContrast.addEventListener("click", () => {
+    document.body.classList.toggle("high-contrast");
+  });
 
-if (btnDiminuiFonte) {
-    btnDiminuiFonte.addEventListener("click", () => {
-        if (tamanhoFonteAtual > FONTE_MINIMA) {
-            tamanhoFonteAtual -= passo;
-            document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
-        }
-    });
-}
+  // 3. LEITURA EM VOZ ALTA (Web Speech API)
+  let isReading = false;
+  const synth = window.speechSynthesis;
 
-// LEITURA DE TELA (TEXT-TO-SPEECH)
-let lendo = false;
-const btnLeitura = document.querySelector(".botao-leitura");
-
-if (btnLeitura) {
-    btnLeitura.addEventListener("click", alternarLeitura);
-}
-
-function alternarLeitura() {
-    // Se não houver suporte no navegador
-    if (!('speechSynthesis' in window)) return;
-
-    if (speechSynthesis.speaking) {
-        if (speechSynthesis.paused) {
-            speechSynthesis.resume();
-        } else {
-            speechSynthesis.pause();
-        }
-        return;
+  btnReadAloud.addEventListener("click", () => {
+    if (!('speechSynthesis' in window)) {
+      alert("Desculpe, seu navegador não suporta leitura em voz alta.");
+      return;
     }
 
-    const conteudo = document.querySelector("main");
-    if (!conteudo) return;
+    if (synth.speaking || isReading) {
+      synth.cancel(); // Para a leitura se já estiver lendo
+      isReading = false;
+      btnReadAloud.innerText = "🔊 Leitura em Voz Alta";
+      return;
+    }
 
-    const fala = new SpeechSynthesisUtterance(conteudo.innerText);
-    fala.lang = "pt-BR";
+    // Pega o conteúdo da tag <main>
+    const readableText = document.querySelector(".readable-content").innerText;
+    const utterance = new SpeechSynthesisUtterance(readableText);
+    utterance.lang = "pt-BR";
 
-    fala.onend = finalizarLeitura;
-    fala.onerror = finalizarLeitura; // Limpa o estado em caso de erro
+    utterance.onend = () => {
+      isReading = false;
+      btnReadAloud.innerText = "🔊 Leitura em Voz Alta";
+    };
 
-    speechSynthesis.cancel(); // Limpa leituras anteriores pendentes
-    speechSynthesis.speak(fala);
-    lendo = true;
-}
-
-function finalizarLeitura() {
-    lendo = false;
-}
+    synth.speak(utterance);
+    isReading = true;
+    btnReadAloud.innerText = "⏹️ Parar Leitura";
+  });
+});

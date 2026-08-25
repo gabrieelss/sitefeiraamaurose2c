@@ -1,242 +1,189 @@
+/* ESTILOS BASE */
 :root {
-    --primaria: #003366;
-    --secundaria: #ffcc00;
-    --perigo: #cc0000;
-    --texto: #1a1a1a;
-    --fundo: #ffffff;
-    --fundo-cartao: #f0f4f8;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  --bg-primary: #f4f7f6;
+  --text-primary: #222222;
+  --accent-color: #0056b3;
+  --accent-hover: #003d80;
+  --card-bg: #ffffff;
+  --font-size-base: 1rem;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    font-size: 22px;
-    /* Fonte aumentada para leitura */
-    line-height: 1.5;
-    color: var(--texto);
-    background-color: var(--fundo);
+  font-family: Arial, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
 }
 
-/* --- MENU DE ACESSIBILIDADE --- */
-.barra-acessibilidade {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: #333;
-    color: white;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    z-index: 1000;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 15px;
 }
 
-.botao-controle {
-    background: white;
-    color: #333;
-    border: 2px solid var(--secundaria);
-    padding: 10px 15px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 8px;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* BARRA DE ACESSIBILIDADE */
+.accessibility-bar {
+  background-color: #111111;
+  padding: 8px 0;
 }
 
-.botao-controle:hover {
-    background: var(--secundaria);
+.accessibility-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
-.botao-leitura {
-    background: #28a745;
-    color: white;
-    border: none;
+.accessibility-buttons button {
+  background-color: #333333;
+  color: #ffffff;
+  border: 1px solid #555555;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
-/* 1. Início: Banner com Botão de Ajuda */
-.banner {
-    background-color: var(--primaria);
-    color: white;
-    padding: 50px 20px;
-    text-align: center;
-    border-bottom: 10px solid var(--secundaria);
+.accessibility-buttons button:hover {
+  background-color: #555555;
 }
 
-.banner h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    padding-top: 70px;
+/* CABEÇALHO E NAV */
+.main-header {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 30px 0;
+  text-align: center;
 }
 
-.botao-ajuda {
-    display: inline-block;
-    background-color: var(--perigo);
-    color: white;
-    padding: 20px 40px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 50px;
-    font-size: 1.5rem;
-    border: 4px solid white;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s;
+.main-nav {
+  background-color: #222222;
 }
 
-.botao-ajuda:active {
-    transform: scale(0.95);
+.main-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.conteudo {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 14px 20px;
+  display: block;
 }
 
-.modal-fundo {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+.main-nav a:hover {
+  background-color: var(--accent-color);
 }
 
-/* O que fazer agora? */
-.modal-conteudo {
-    background-color: #fff9e6;
-    padding: 40px;
-    border-radius: 15px;
-    border: 2px dashed var(--primaria);
-
-    position: relative;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    max-width: 90%;
-    width: 600px;
-    margin: 0 !important;
+/* SEÇÕES */
+.content-section {
+  background: var(--card-bg);
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-ol {
-    padding: 40px;
+/* GALERIA DE IMAGENS */
+.image-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin-top: 15px;
 }
 
-h2 {
-    color: var(--primaria);
-    border-bottom: 4px solid var(--secundaria);
-    margin: 40px 0 20px;
-    padding-bottom: 10px;
-    font-size: 2rem;
+.image-card {
+  margin: 0;
+  max-width: 400px;
+  background: #eeeeee;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
 }
 
-/* 2. Dicas Importantes */
-.grade-dicas {
-    display: grid;
-    gap: 20px;
+.image-card img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.cartao-dica {
-    background: var(--fundo-cartao);
-    padding: 20px;
-    border-radius: 15px;
-    border-left: 15px solid var(--primaria);
+.image-card figcaption {
+  padding: 10px;
+  font-size: 0.9em;
 }
 
-.cartao-dica strong {
-    display: block;
-    font-size: 1.4rem;
-    margin-bottom: 5px;
-    color: var(--primaria);
+/* VÍDEO RESPONSIVO */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 proporção */
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
 }
 
-/* 3. Direitos na Internet */
-.caixa-direitos {
-    background-color: #fff9e6;
-    padding: 40px;
-    border-radius: 15px;
-    border: 2px dashed var(--primaria);
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.caixa-direitos p {
-    margin-bottom: 15px;
+/* LINK EXTERNO */
+.highlight-box {
+  border-left: 5px solid var(--accent-color);
 }
 
-/* --- SEÇÃO GOLPES --- */
-.alerta-golpe {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 20px;
+.external-link-btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-.alerta-golpe li {
-    background: #fff5f5;
-    padding: 25px;
-    border-radius: 20px;
-    border: 2px solid #ffe3e3;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    transition: background 0.2s;
+.external-link-btn:hover {
+  background-color: var(--accent-hover);
 }
 
-.alerta-golpe li:hover {
-    background: #fff1f1;
+/* MODO ALTO CONTRASTE */
+body.high-contrast {
+  --bg-primary: #000000;
+  --text-primary: #ffff00; /* Texto Amarelo */
+  --card-bg: #111111;
+  --accent-color: #ffff00;
 }
 
-.alerta-golpe .icone-alerta {
-    font-size: 2.5rem;
-    background: var(--branco);
-    width: 70px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.1);
+body.high-contrast .main-header,
+body.high-contrast .external-link-btn {
+  background-color: #000000;
+  color: #ffff00;
+  border: 2px solid #ffff00;
 }
 
-footer {
-    display: block;
-    background: var(--primaria);
-    color: white;
-    text-align: center;
-    padding: 40px 20px;
-    margin-top: 50px;
+body.high-contrast a {
+  color: #ffff00;
 }
 
-/* Ajustes para Celular */
-@media (max-width: 600px) {
-    body {
-        font-size: 20px;
-    }
-
-    .banner h1 {
-        font-size: 1.8rem;
-        padding-top: 80px;
-    }
-
-    .botao-ajuda {
-        width: 100%;
-        padding: 15px;
-    }
-}
-
-/* Rolagem suave para o botão funcionar elegantemente */
-html {
-    scroll-behavior: smooth;
+/* RODAPÉ */
+.main-footer {
+  text-align: center;
+  padding: 20px 0;
+  background-color: #222222;
+  color: #ffffff;
+  margin-top: 40px;
 }
