@@ -2,8 +2,8 @@
 :root {
   --bg-color: #f0f4f8;
   --text-color: #1a1a1a;
-  --primary-color: #0066cc;
-  --primary-hover: #004999;
+  --primary-color: #8a029c;
+  --primary-hover: #350162;
   --card-bg: #ffffff;
   --font-size: 100%;
 }
@@ -161,20 +161,20 @@ body {
 /* ALTO CONTRASTE */
 body.high-contrast {
   --bg-color: #000000;
-  --text-color: #ffff00;
+  --text-color: #ff0000;
   --card-bg: #121212;
-  --primary-color: #ffff00;
+  --primary-color: #ff0022;
 }
 
 body.high-contrast .hero-header,
 body.high-contrast .external-btn {
   background-color: #000;
-  color: #ffff00;
-  border: 2px solid #ffff00;
+  color: #ff0000;
+  border: 2px solid #ff0000;
 }
 
 body.high-contrast a {
-  color: #ffff00;
+  color: #ff0000;
 }
 
 /* FOOTER */
