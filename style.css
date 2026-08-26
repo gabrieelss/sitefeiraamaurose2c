@@ -1,11 +1,11 @@
 /* Variáveis Principais */
 :root {
-  --bg-color: #f4f6f9;
-  --card-bg: #ffffff;
+  --bg-color: #f4f6f939;
+  --card-bg: #ffffff32;
   --text-color: #2c3e50;
-  --primary-color: #1a5276;
-  --secondary-color: #2980b9;
-  --accent-color: #d35400;
+  --primary-color: #4d1a76;
+  --secondary-color: #a829b9;
+  --accent-color: #d30000;
   --font-size-base: 18px;
 }
 
@@ -14,8 +14,8 @@ body.high-contrast {
   --bg-color: #000000;
   --card-bg: #121212;
   --text-color: #ffffff;
-  --primary-color: #ffff00;
-  --secondary-color: #00ffff;
+  --primary-color: #ff0000;
+  --secondary-color: #5d00ff;
   --accent-color: #ff00ff;
 }
 
