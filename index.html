@@ -3,95 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Óptica na Escola - Feira de Ciências</title>
+  <title>Óptica Escolar: Entendendo a Amaurose</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- BARRA DE ACESSIBILIDADE -->
-  <header class="accessibility-bar" aria-label="Acessibilidade">
-    <div class="container accessibility-controls">
-      <button id="btn-increase-font" title="Aumentar fonte" aria-label="Aumentar texto">A+</button>
-      <button id="btn-decrease-font" title="Diminuir fonte" aria-label="Diminuir texto">A-</button>
-      <button id="btn-contrast" title="Alternar alto contraste" aria-label="Alternar contraste">🌓 Contraste</button>
-      <button id="btn-speech" title="Ouvir o conteúdo" aria-label="Ouvir página">🔊 Leitura em Voz Alta</button>
+  <!-- Barra de Acessibilidade -->
+  <header class="accessibility-bar" role="banner">
+    <div class="container access-buttons">
+      <span class="access-title">Acessibilidade:</span>
+      <button id="btn-increase" aria-label="Aumentar tamanho do texto">A+</button>
+      <button id="btn-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+      <button id="btn-contrast" aria-label="Alternar modo de alto contraste">Alto Contraste</button>
+      <button id="btn-speak" aria-label="Ler o conteúdo da página em voz alta">🔊 Ouvir Página</button>
+      <button id="btn-stop-speak" aria-label="Parar leitura em voz alta" style="display:none;">⏹️ Parar Leitura</button>
     </div>
   </header>
 
-  <!-- CABEÇALHO DO SITE -->
-  <header class="hero-header">
+  <!-- Cabeçalho Principal -->
+  <header class="main-header">
     <div class="container">
-      <h1>Óptica na Escola</h1>
-      <p>Explorando a luz, as lentes e os fenômenos visuais</p>
+      <h1>Feira de Ciências: Óptica e Visão</h1>
+      <p class="subtitle">Tema: Amaurose (Cegueira) e o Funcionamento da Luz na Visão</p>
     </div>
   </header>
 
-  <!-- NAVEGAÇÃO -->
-  <nav class="main-nav">
+  <!-- Navegação -->
+  <nav class="nav-menu">
     <div class="container">
       <ul>
-        <li><a href="#introducao">Introdução</a></li>
-        <li><a href="#galeria">Galeria de Imagens</a></li>
-        <li><a href="#video">Vídeo</a></li>
-        <li><a href="#links">Links Externos</a></li>
+        <li><a href="#optica">A Óptica do Olho</a></li>
+        <li><a href="#amaurose">O que é Amaurose?</a></li>
+        <li><a href="#video">Vídeo Explicativo</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#links">Saiba Mais</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="container main-content">
+  <main class="container content" id="main-content">
 
-    <!-- SEÇÃO INTRODUÇÃO -->
-    <section id="introducao" class="card">
-      <h2>O que é Óptica?</h2>
-      <p>A Óptica é a área da Física responsável por estudar a luz e seus fenômenos, como a reflexão, a refração, a difração e a formação de imagens em lentes e espelhos.</p>
+    <!-- Seção: A Óptica do Olho -->
+    <section id="optica" class="card">
+      <h2>1. A Óptica e a Visão Humana</h2>
+      <p>O olho humano funciona como uma câmera fotográfica natural. A luz passa pela <strong>córnea</strong> e pelo <strong>cristalino</strong> (lentes convergentes), que focam os raios luminosos na <strong>retina</strong>. Na retina, células fotorreceptoras (cones e bastonetes) convertem a energia luminosa em impulsos elétricos enviados ao cérebro pelo nervo óptico.</p>
     </section>
 
-    <!-- SEÇÃO DE IMAGENS -->
-    <section id="galeria" class="card">
-      <h2>Galeria de Imagens</h2>
-      <p>Espaço reservado para demonstrar os experimentos visuais:</p>
-      
-      <div class="image-grid">
-        <figure class="image-box">
-          <!-- Substitua o atributo src pelo caminho da sua imagem -->
-          <img src="https://via.placeholder.com/400x250?text=Experimento+1+-+Refracao" alt="Ilustração do experimento de refração da luz">
-          <figcaption><strong>Experimento 1:</strong> Refração da luz ao atravessar meios diferentes.</figcaption>
-        </figure>
-
-        <figure class="image-box">
-          <!-- Substitua o atributo src pelo caminho da sua imagem -->
-          <img src="https://via.placeholder.com/400x250?text=Experimento+2+-+Lentes" alt="Ilustração mostrando feixes de luz passando por uma lente">
-          <figcaption><strong>Experimento 2:</strong> Comportamento da luz em lentes convergentes.</figcaption>
-        </figure>
-      </div>
+    <!-- Seção: O que é Amaurose -->
+    <section id="amaurose" class="card">
+      <h2>2. O que é Amaurose?</h2>
+      <p>A <strong>Amaurose</strong> é o termo médico para a perda parcial ou total da visão (cegueira) sem alterações aparentes na estrutura externa do olho. Pode ser causada por danos no nervo óptico, na retina ou nas áreas de processamento visual do cérebro.</p>
+      <ul>
+        <li><strong>Amaurose Fugaz:</strong> Perda temporária da visão decorrente de interrupção momentânea do fluxo sanguíneo para a retina.</li>
+        <li><strong>Amaurose Congênita de Leber:</strong> Doença genética rara que afeta o desenvolvimento dos fotorreceptores desde o nascimento.</li>
+      </ul>
     </section>
 
-    <!-- SEÇÃO DE VÍDEO -->
+    <!-- Seção: Espaço para Vídeo -->
     <section id="video" class="card">
-      <h2>Demonstração em Vídeo</h2>
-      <p>Assista abaixo à explicação prática sobre os conceitos de óptica:</p>
-      <div class="video-responsive">
-        <!-- Substitua o atributo src pelo link de incorporação (embed) do seu vídeo -->
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo de Óptica na Escola" frameborder="0" allowfullscreen></iframe>
+      <h2>3. Vídeo Educativo</h2>
+      <p>Assista ao vídeo demonstrativo sobre óptica visual e condições refrativas:</p>
+      <div class="video-container">
+        <!-- Substitua o atributo src pelo link embed do seu vídeo -->
+        <iframe 
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+          title="Vídeo sobre Óptica e Amaurose" 
+          allowfullscreen>
+        </iframe>
       </div>
     </section>
 
-    <!-- SEÇÃO DE LINKS EXTERNOS -->
-    <section id="links" class="card external-card">
-      <h2> Saiba Mais (Links Externos)</h2>
-      <p>Acesse materiais complementares e simuladores interativos de física:</p>
-      <a href="https://phet.colorado.edu/pt_BR/simulations/filter?subjects=optics" target="_blank" rel="noopener noreferrer" class="external-btn">
-        Simulador Interativo de Óptica (PhET) ↗
-      </a>
+    <!-- Seção: Galeria de Imagens -->
+    <section id="galeria" class="card">
+      <h2>4. Galeria Ilustrativa</h2>
+      <p>Imagens com explicações esquemáticas sobre a refração da luz e o olho humano.</p>
+      
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="https://via.placeholder.com/400x250?text=Esquema+do+Olho+Humano" alt="Diagrama mostrando o percurso da luz entrando pela córnea até a retina.">
+          <figcaption>Estrutura Óptica do Olho Humano</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://via.placeholder.com/400x250?text=Refracao+da+Luz" alt="Ilustração do desvio da luz ao passar por uma lente convergente.">
+          <figcaption>Foco de Luz e Lentes Convergentes</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="https://via.placeholder.com/400x250?text=Nervo+Optico" alt="Desenho mostrando o Nervo Óptico conectando o olho ao cérebro.">
+          <figcaption>Conexão Nervo Óptico e Cérebro</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Seção: Links Externos -->
+    <section id="links" class="card">
+      <h2>5. Links Externos e Fontes de Apoio</h2>
+      <p>Acesse conteúdos externos confiáveis para se aprofundar na temática:</p>
+      <ul class="external-links">
+        <li>
+          <a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment" target="_blank" rel="noopener noreferrer">
+            Organização Mundial da Saúde (OMS) — Dados sobre Cegueira e Deficiência Visual ↗
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ibc.gov.br/" target="_blank" rel="noopener noreferrer">
+            Instituto Benjamin Constant — Ensino e Apoio à Deficiência Visual no Brasil ↗
+          </a>
+        </li>
+        <li>
+          <a href="https://retinabrasil.org.br/" target="_blank" rel="noopener noreferrer">
+            Retina Brasil — Informações sobre Amaurose Congênita e Dystrofias da Retina ↗
+          </a>
+        </li>
+      </ul>
     </section>
 
   </main>
 
-  <!-- RODAPÉ -->
-  <footer class="footer">
+  <!-- Rodapé -->
+  <footer class="main-footer">
     <div class="container">
-      <p>&copy; Projeto Óptica na Escola - Feira de Ciências.</p>
+      <p>Projeto para a Feira de Ciências — Ensino Médio</p>
+      <p>Desenvolvido com foco em Óptica e Acessibilidade Web.</p>
     </div>
   </footer>
 
